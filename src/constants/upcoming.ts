@@ -86,6 +86,6 @@ export const COMPANIES: { id: number; name: string }[] = [
   { id: 10146, name: "Focus Features" },
   { id: 3172, name: "A24" },
   { id: 508, name: "Regency Enterprises" },
-  { id: 2, name: "Walt Disney Animation Studios" },
+  { id: 6125, name: "Walt Disney Animation Studios" },
   { id: 61, name: "Fox Searchlight Pictures" },
 ];

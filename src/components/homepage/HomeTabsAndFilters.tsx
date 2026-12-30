@@ -176,12 +176,12 @@ export default function HomeTabsAndFilters({
             <p className="text-sm font-semibold text-gray-300 mb-3">
               Filter by Genre:
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex gap-2 overflow-x-auto pb-2">
               {currentGenres.map((genre) => (
                 <button
                   key={genre.id}
                   onClick={() => toggleGenre(genre.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     selectedGenres.includes(genre.id)
                       ? "bg-violet-500 text-white border border-violet-600"
                       : "bg-white/[0.06] text-gray-300 border border-white/[0.12] hover:bg-white/[0.12]"

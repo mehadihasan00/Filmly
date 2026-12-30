@@ -21,6 +21,7 @@ interface HomeContentProps {
   isLoadingMore: boolean;
   observerTarget: RefObject<HTMLDivElement | null>;
   sectionPad: string;
+  isLoading: boolean;
 }
 
 function InfiniteScrollLoader({
@@ -54,17 +55,18 @@ export default function HomeContent({
   isLoadingMore,
   observerTarget,
   sectionPad,
+  isLoading,
 }: HomeContentProps) {
   if (activeTab === "movies") {
     return (
       <section className={sectionPad}>
         <MovieGrid
           movies={displayedMovies}
-          isLoading={false}
+          isLoading={isLoading}
           title={selectedGenres.length > 0 ? "Filtered Movies" : "All Movies"}
           subtitle={`Sorted by ${sortBy}`}
         />
-        {hasMoreMovies && (
+        {!isLoading && hasMoreMovies && (
           <InfiniteScrollLoader
             observerTarget={observerTarget}
             isLoadingMore={isLoadingMore}
@@ -78,11 +80,11 @@ export default function HomeContent({
     <section className={sectionPad}>
       <TVGrid
         shows={displayedTVShows}
-        isLoading={false}
+        isLoading={isLoading}
         title={selectedGenres.length > 0 ? "Filtered TV Shows" : "All TV Shows"}
         subtitle={`Sorted by ${sortBy}`}
       />
-      {hasMoreTV && (
+      {!isLoading && hasMoreTV && (
         <InfiniteScrollLoader
           observerTarget={observerTarget}
           isLoadingMore={isLoadingMore}

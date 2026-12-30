@@ -50,7 +50,12 @@ export async function fetchUpcomingPage({
       ? await tmdbAPI.searchMovies({ query: trimmedQuery, page: pageNum })
       : await tmdbAPI.discoverMovies({
           page: pageNum,
-          sort_by: sortBy,
+          sort_by: sortBy.replace(
+            "release_date",
+            "primary_release_date",
+          ) as typeof sortBy,
+          // Unreleased movies have few or no votes, so don't require the default 20
+          "vote_count.gte": 0,
           with_genres: selectedGenres.length
             ? selectedGenres.join(",")
             : undefined,
@@ -74,7 +79,9 @@ export async function fetchUpcomingPage({
     ? await tmdbTVAPI.searchTVShows(trimmedQuery, pageNum)
     : await tmdbTVAPI.discoverTVShows({
         page: pageNum,
-        sort_by: sortBy,
+        sort_by: sortBy
+          .replace("release_date", "first_air_date")
+          .replace("original_title", "name") as typeof sortBy,
         with_genres: selectedGenres.length
           ? selectedGenres.join(",")
           : undefined,

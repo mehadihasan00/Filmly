@@ -181,6 +181,8 @@ export default function PopularPage() {
   // ── Search ──────────────────────────────────────────────
   const [searchInput, setSearchInput] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const requestId = useRef(0);
+
   const isSearching = searchQuery.trim().length > 0;
 
   const debouncedSetQuery = useMemo(
@@ -202,6 +204,18 @@ export default function PopularPage() {
   const [yearFrom, setYearFrom] = useState("");
   const [yearTo, setYearTo] = useState("");
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+
+  // Open with the query from the home page search (/popular?q=...)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "tv") setActiveTab("tv");
+    if (params.get("sort") === "vote_average.desc") setSortBy("vote_average.desc");
+    const q = params.get("q");
+    if (q) {
+      setSearchInput(q);
+      setSearchQuery(q);
+    }
+  }, []);
 
   // Studio (movie) / Network (TV) filter — single-select dropdown.
   // Empty string means "Any".
@@ -264,6 +278,7 @@ export default function PopularPage() {
   // ── Fetching ──────────────────────────────────────────────
   const fetchPage = useCallback(
     async (pageNum: number, replace: boolean) => {
+      const id = ++requestId.current;
       if (pageNum === 1) setIsLoading(true);
       else setIsLoadingMore(true);
       setError(null);
@@ -313,6 +328,9 @@ export default function PopularPage() {
         errMsg = res.error || "";
         items = res.data ? res.data.map(normalizeTV) : [];
       }
+
+      // A newer search or filter has started, so drop this old result
+      if (id !== requestId.current) return;
 
       if (success) {
         const setState = activeTab === "movie" ? setMoviesState : setTvState;

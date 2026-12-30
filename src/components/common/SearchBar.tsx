@@ -305,8 +305,7 @@ export default function SearchBar({
             aria-label="Search"
             className="flex-shrink-0 my-2 mr-2 w-10 h-10 rounded-full
                        flex items-center justify-center
-                       bg-gradient-to-br from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500
-                       shadow-[0_1px_4px_rgba(139,92,246,0.15)]
+                       bg-violet-600 hover:bg-violet-500
                        transition-transform duration-200 active:scale-90"
           >
             <svg

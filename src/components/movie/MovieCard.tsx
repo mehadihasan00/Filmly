@@ -81,12 +81,14 @@ export default function MovieCard({ movie }: MovieCardProps) {
   const primaryGenre = movie.genre_ids?.[0];
 
   return (
-    <Link href={`/movies/${movie.id}`}>
+    <Link
+      href={`/${(movie as Movie & { media_type?: string }).media_type === "tv" ? "tv" : "movies"}/${movie.id}`}
+    >
       <div className="group h-full cursor-pointer">
         {/* Main Card — was .card-hover */}
         <div
           className="h-full flex flex-col overflow-hidden rounded-2xl shadow-2xl
-                     bg-white/[0.08] backdrop-blur-xl border border-white/[0.12]
+                     bg-white/[0.08] border border-white/[0.12]
                      transition-all duration-500
                      hover:bg-white/[0.12] hover:-translate-y-2
                      hover:shadow-[0_35px_60px_-15px_rgba(0,0,0,0.5)]"
@@ -101,8 +103,8 @@ export default function MovieCard({ movie }: MovieCardProps) {
                 className={`object-cover transition-all duration-500 group-hover:scale-110 group-hover:brightness-75 ${
                   imageLoaded ? "opacity-100" : "opacity-0"
                 }`}
-                sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
-                onLoadingComplete={() => setImageLoaded(true)}
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, (max-width: 1280px) 25vw, 240px"
+                onLoad={() => setImageLoaded(true)}
                 onError={() => setImageError(true)}
                 priority={false}
               />
@@ -152,7 +154,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
           {/* Content — compact, single line of info under the poster */}
           <div className="p-3 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <h3 className="text-sm font-bold truncate group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-pink-400 group-hover:bg-clip-text transition-all duration-300">
+              <h3 className="text-sm font-bold truncate group-hover:text-violet-300 transition-all duration-300">
                 {movie.title}
               </h3>
               <p className="text-xs text-gray-400">{dateLabel}</p>

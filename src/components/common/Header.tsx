@@ -19,7 +19,7 @@ export default function Header() {
 
   const navItems = [
     { href: "/", label: "Home" },
-    { href: "/popular", label: "Popular" },
+    { href: "/popular", label: "Browse" },
     { href: "/upcoming", label: "Upcoming" },
   ];
 
@@ -40,18 +40,7 @@ export default function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 w-full"
-      style={{
-        // Tinted glass that carries its own color, so it always reads as
-        // "glass" even when the page content behind it is pure black.
-        background:
-          "linear-gradient(135deg, rgba(124, 58, 237, 0.16), rgba(30, 27, 46, 0.55) 40%, rgba(59, 40, 90, 0.20))",
-        backdropFilter: "blur(20px) saturate(200%)",
-        WebkitBackdropFilter: "blur(20px) saturate(200%)",
-        borderBottom: "1px solid rgba(255, 255, 255, 0.10)",
-        boxShadow:
-          "inset 0 1px 0 0 rgba(255, 255, 255, 0.10), inset 0 0 40px rgba(139, 92, 246, 0.06), 0 4px 24px rgba(0, 0, 0, 0.3)",
-      }}
+      className="sticky top-0 z-50 w-full bg-black border-b border-white/10"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
         <Link href="/" className="flex items-center gap-2 flex-shrink-0">

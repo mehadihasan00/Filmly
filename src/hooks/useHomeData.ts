@@ -68,7 +68,7 @@ export const SORT_OPTIONS: { value: SortOption; label: string }[] = [
 ];
 
 export function useHomeData() {
-  const [activeTab, setActiveTab] = useState<"movies" | "tv">("movies");
+  const [activeTab, setTab] = useState<"movies" | "tv">("movies");
 
   // Filter & Sort States
   const [selectedGenres, setSelectedGenres] = useState<number[]>([]);
@@ -172,6 +172,11 @@ export function useHomeData() {
   const [trendingMovies, setTrendingMovies] = useState<Movie[]>([]);
   const [trendingLoading, setTrendingLoading] = useState(true);
 
+  const setActiveTab = (tab: "movies" | "tv") => {
+    setTab(tab);
+    setSelectedGenres([]);
+  };
+
   // Filter & Sort Logic
   const filterAndSortData = <T extends Movie | TVShow>(
     data: T[],
@@ -256,7 +261,7 @@ export function useHomeData() {
 
   // Fetch the next page for every movie category that still has more data
   const loadMoreMovies = useCallback(async () => {
-    if (isLoadingMore || !hasMoreMovies) return;
+    if (isLoadingMore || !hasMoreMovies || categories.popular.loading) return;
     setIsLoadingMore(true);
 
     try {
@@ -309,7 +314,7 @@ export function useHomeData() {
 
   // Fetch the next page for every TV category that still has more data
   const loadMoreTVShows = useCallback(async () => {
-    if (isLoadingMore || !hasMoreTV) return;
+    if (isLoadingMore || !hasMoreTV || tvCategories.popular.loading) return;
     setIsLoadingMore(true);
 
     try {
@@ -410,11 +415,11 @@ export function useHomeData() {
 
   const loadAllMovies = async () => {
     try {
-      const trendingRes = await tmdbAPI.getTrendingMovies();
-      if (trendingRes.success && trendingRes.data) {
-        setTrendingMovies(trendingRes.data);
+      // Not awaited, so the movie lists load at the same time
+      tmdbAPI.getTrendingMovies().then((res) => {
+        if (res.success && res.data) setTrendingMovies(res.data);
         setTrendingLoading(false);
-      }
+      });
 
       const [popular, upcoming, nowPlaying, topRated] = await Promise.all([
         tmdbAPI.getPopularMovies(1),
@@ -504,9 +509,16 @@ export function useHomeData() {
 
   useEffect(() => {
     loadAllMovies();
-    loadAllTVShows();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const tvRequested = useRef(false);
+  useEffect(() => {
+    if (activeTab !== "tv" || tvRequested.current) return;
+    tvRequested.current = true;
+    loadAllTVShows();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
 
   // Close the sort dropdown when clicking outside of it
   useEffect(() => {
@@ -560,6 +572,10 @@ export function useHomeData() {
     allTVShows,
     trendingMovies,
     trendingLoading,
+    isLoading:
+      activeTab === "movies"
+        ? categories.popular.loading
+        : tvCategories.popular.loading,
     heroMovie,
     // pagination / infinite scroll
     isLoadingMore,
